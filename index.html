@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ARCHIVE ACCESS</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:#040404;color:#d8d8d8;font-family:"Courier New",monospace}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;overflow:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.035;background-image:radial-gradient(circle,#fff 1px,transparent 1px);background-size:4px 4px;animation:noise .22s infinite}
+@keyframes noise{0%{transform:translate(0,0)}25%{transform:translate(1px,-1px)}50%{transform:translate(-1px,1px)}75%{transform:translate(1px,1px)}100%{transform:translate(0,0)}}
+.panel{width:100%;max-width:760px;background:rgba(10,10,10,.96);border:1px solid #1a1a1a;box-shadow:0 0 40px rgba(0,0,0,.78);padding:32px;position:relative}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:#777;text-transform:uppercase;letter-spacing:.14em;border-bottom:1px solid #171717;padding-bottom:12px;margin-bottom:24px}
+h1{margin:0 0 10px;font-size:clamp(30px,6vw,50px);letter-spacing:.08em;text-transform:uppercase}
+.subtitle{color:#808080;margin-bottom:28px;font-size:13px;text-transform:uppercase;letter-spacing:.12em}
+.label{display:block;font-size:12px;color:#8a8a8a;text-transform:uppercase;letter-spacing:.12em;margin:0 0 10px}
+input{width:100%;background:#090909;border:1px solid #202020;color:#ececec;padding:14px 16px;font:inherit;margin-bottom:18px;outline:none}
+input:focus{border-color:#404040}
+button{background:#121212;border:1px solid #2c2c2c;color:#eaeaea;padding:14px 18px;font:inherit;text-transform:uppercase;letter-spacing:.12em;cursor:pointer;width:100%}
+button:hover{background:#151515}
+.log{margin-top:22px;min-height:140px;border:1px solid #171717;background:#060606;padding:16px;color:#a9a9a9;line-height:1.8;font-size:14px;white-space:pre-line}
+.hint{margin-top:18px;color:#666;font-size:12px}
+.whisper{position:fixed;right:18px;bottom:18px;color:#5f5f5f;font-size:12px;opacity:0;transition:opacity .8s ease;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="panel">
+  <div class="top">
+    <span>archive gateway / internal use only</span>
+    <span>node: restored</span>
+  </div>
+  <h1>AUTHORIZATION</h1>
+  <div class="subtitle">доступ к архивной системе</div>
+
+  <label class="label" for="login">login</label>
+  <input id="login" autocomplete="off" spellcheck="false" placeholder="user id">
+
+  <label class="label" for="password">password</label>
+  <input id="password" type="password" autocomplete="off" spellcheck="false" placeholder="access key">
+
+  <button id="enterBtn">enter system</button>
+
+  <div class="log" id="log">ожидание учетных данных…</div>
+  <div class="hint">подсказка для автора: логин — archived_user / пароль — 2009_cache</div>
+</div>
+<div class="whisper" id="whisper">этот вход уже использовали</div>
+
+<script>
+(() => {
+  const LOGIN = "archived_user";
+  const PASSWORD = "2009_cache";
+  const log = document.getElementById("log");
+  const btn = document.getElementById("enterBtn");
+  const login = document.getElementById("login");
+  const password = document.getElementById("password");
+  const whisper = document.getElementById("whisper");
+  const AC = window.AudioContext || window.webkitAudioContext;
+  let audioStarted = false;
+
+  function startNoise() {
+    if (!AC || audioStarted) return;
+    audioStarted = true;
+    const ctx = new AC();
+    const length = 2 * ctx.sampleRate;
+    const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < length; i++) data[i] = (Math.random() * 2 - 1) * 0.10;
+    const src = ctx.createBufferSource();
+    src.buffer = buffer;
+    src.loop = true;
+    const filter = ctx.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.value = 700;
+    const gain = ctx.createGain();
+    gain.gain.value = 0.006;
+    src.connect(filter); filter.connect(gain); gain.connect(ctx.destination); src.start();
+  }
+
+  function bootSequence() {
+    const lines = [
+      "> ACCESS GRANTED",
+      "> USER: archived_user",
+      "> VERIFYING SESSION...",
+      "> ERROR: USER NOT FOUND",
+      "> SEARCHING RESIDUAL TOKENS...",
+      "> TOKEN MATCH: MARCH_44",
+      "> SESSION RESTORED",
+      "> REDIRECTING..."
+    ];
+    log.textContent = "";
+    let i = 0;
+    const timer = setInterval(() => {
+      log.textContent += (i ? "\n" : "") + lines[i];
+      i++;
+      if (i >= lines.length) {
+        clearInterval(timer);
+        setTimeout(() => location.href = "main.html", 1200);
+      }
+    }, 550);
+  }
+
+  function failSequence() {
+    log.textContent = [
+      "> ACCESS DENIED",
+      "> INVALID CREDENTIALS",
+      "> ATTEMPT LOGGED",
+      "> WARNING: UNKNOWN USER SIGNATURE DETECTED"
+    ].join("\n");
+    setTimeout(() => {
+      whisper.style.opacity = "1";
+      setTimeout(() => whisper.style.opacity = "0", 2200);
+    }, 700);
+  }
+
+  btn.addEventListener("click", () => {
+    startNoise();
+    if (login.value.trim() === LOGIN && password.value.trim() === PASSWORD) bootSequence();
+    else failSequence();
+  });
+
+  [login, password].forEach(el => el.addEventListener("keydown", e => {
+    if (e.key === "Enter") btn.click();
+  }));
+
+  setInterval(() => {
+    document.title = Math.random() > 0.6 ? "ARCHIVE ACCESS" : "USER NOT FOUND";
+  }, 9000);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>logs/</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050505;color:#d8d8d8;font-family:"Courier New",monospace;padding:24px}
+.wrap{max-width:980px;margin:0 auto;background:#090909;border:1px solid #171717;padding:28px}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#767676;font-size:12px;text-transform:uppercase;letter-spacing:.14em;border-bottom:1px solid #141414;padding-bottom:12px;margin-bottom:24px}
+a{color:#bdbdbd}
+pre{white-space:pre-wrap;line-height:1.9;background:#060606;border:1px solid #171717;padding:18px;color:#b4b4b4}
+.note{margin-top:18px;color:#737373;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span>logs/</span>
+    <a href="main.html">← back</a>
+  </div>
+  <pre>[12:44:03] LOGIN SUCCESS
+USER: archived_user
+
+[12:44:07] COMMAND EXECUTED
+USER: MARCH_44
+
+[12:44:07] ERROR: USER DOES NOT EXIST
+
+[12:44:14] SESSION CONTINUES
+TOKEN: RESIDUAL
+
+[12:45:01] REQUEST: open reports/
+
+[12:45:01] REQUEST VERIFIED
+USER: UNKNOWN
+
+[12:45:03] WARNING:
+removed accounts should not generate activity</pre>
+  <div class="note">Слишком много событий происходит после строки о несуществующем пользователе.</div>
+</div>
+<!-- улика: timestamp 12:45:01 -->
+<!-- ложный след: logs_old_copy.html -->
+</body>
+</html>

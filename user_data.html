@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>user_data/</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#040404;color:#d8d8d8;font-family:"Courier New",monospace;padding:24px;min-height:100vh}
+.wrap{max-width:980px;margin:0 auto;background:#090909;border:1px solid #171717;padding:28px}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#767676;font-size:12px;text-transform:uppercase;letter-spacing:.14em;border-bottom:1px solid #141414;padding-bottom:12px;margin-bottom:24px}
+a{color:#bdbdbd}
+.box{background:#060606;border:1px solid #171717;padding:18px;line-height:1.95;white-space:pre-line}
+.final{margin-top:22px;color:#bcbcbc}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span>user_data/</span>
+    <a href="main.html">← back</a>
+  </div>
+
+  <div class="box" id="box">SESSION ACTIVE
+USER: archived_user
+
+TOKEN OWNER: MARCH_44
+STATE: residual
+MERGE STATUS: pending</div>
+
+  <div class="final">Файл обновляется при чтении.</div>
+</div>
+
+<script>
+setTimeout(() => {
+  const box = document.getElementById("box");
+  box.textContent = `SESSION ACTIVE
+USER: YOU
+
+TOKEN OWNER: MARCH_44
+STATE: merged
+MERGE STATUS: in progress`;
+}, 5000);
+
+setTimeout(() => {
+  location.href = "final_session.html";
+}, 12000);
+</script>
+</body>
+</html>

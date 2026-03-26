@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>FILE SYSTEM v2.3</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:#050505;color:#d7d7d7;font-family:"Courier New",monospace}
+body{min-height:100vh;padding:24px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.03;background-image:radial-gradient(circle,#fff 1px,transparent 1px);background-size:4px 4px;animation:noise .2s infinite}
+@keyframes noise{0%{transform:translate(0,0)}25%{transform:translate(1px,-1px)}50%{transform:translate(-1px,1px)}75%{transform:translate(1px,1px)}100%{transform:translate(0,0)}}
+.wrap{max-width:980px;margin:0 auto;background:rgba(9,9,9,.96);border:1px solid #171717;box-shadow:0 0 40px rgba(0,0,0,.78);padding:28px}
+.top,.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#727272;font-size:12px;text-transform:uppercase;letter-spacing:.14em}
+.top{border-bottom:1px solid #141414;padding-bottom:12px;margin-bottom:24px}
+.foot{border-top:1px solid #141414;padding-top:12px;margin-top:28px}
+h1{margin:0 0 12px;font-size:clamp(28px,5vw,46px);text-transform:uppercase;letter-spacing:.08em}
+.warn{color:#9d9d9d;margin-bottom:24px;line-height:1.9}
+.console{background:#060606;border:1px solid #161616;padding:14px 16px;color:#ababab;white-space:pre-line;line-height:1.8;margin-bottom:24px}
+.grid{display:grid;gap:14px}
+.file{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid #1b1b1b;background:#0a0a0a;padding:16px;text-decoration:none;color:#e5e5e5;transition:.2s}
+.file:hover{border-color:#393939;background:#0d0d0d}
+.file small{color:#7b7b7b;display:block;margin-top:4px}
+.bad{opacity:.56}
+.hidden-note{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span>file system v2.3 / restored node</span>
+    <span>session owner: unknown</span>
+  </div>
+
+  <h1>ARCHIVE PANEL</h1>
+  <div class="warn">Внутренняя система восстановлена частично. Некоторые файлы были удалены из базы, но продолжают отвечать на запросы. Не открывайте повреждённые записи без необходимости.</div>
+
+  <div class="console" id="console">
+> USER: archived_user
+> STATUS: deleted
+> FALLBACK TOKEN: MARCH_44
+> WARNING: session continues after removal
+  </div>
+
+  <div class="grid">
+    <a class="file" href="logs.html">
+      <div>
+        <strong>logs/</strong>
+        <small>системные записи авторизации</small>
+      </div>
+      <span>[open]</span>
+    </a>
+
+    <a class="file" href="reports.html">
+      <div>
+        <strong>reports/</strong>
+        <small>служебные отчеты по инциденту</small>
+      </div>
+      <span>[open]</span>
+    </a>
+
+    <a class="file" href="recovered.html">
+      <div>
+        <strong>recovered/</strong>
+        <small>восстановленные фрагменты удаленных данных</small>
+      </div>
+      <span>[open]</span>
+    </a>
+
+    <a class="file" href="user_data.html">
+      <div>
+        <strong>user_data/</strong>
+        <small>сеанс пользователя и остаточные токены</small>
+      </div>
+      <span>[open]</span>
+    </a>
+
+    <a class="file bad" href="damaged-node.html">
+      <div>
+        <strong>█████/</strong>
+        <small>поврежденный каталог</small>
+      </div>
+      <span>[open]</span>
+    </a>
+  </div>
+
+  <div class="foot">
+    <span>доступ: внутренний</span>
+    <span>последний отклик: 03:14</span>
+  </div>
+</div>
+
+<!-- скрытая команда для внимательных: /open memo_17 -->
+<!-- ложный путь: damaged-node.html -->
+<script>
+setTimeout(() => {
+  const el = document.getElementById("console");
+  el.textContent = el.textContent.replace("archived_user", "UNKNOWN").replace("deleted", "not found");
+}, 5000);
+setInterval(() => {
+  document.title = Math.random() > 0.5 ? "FILE SYSTEM v2.3" : "SESSION OWNER: UNKNOWN";
+}, 10000);
+</script>
+</body>
+</html>

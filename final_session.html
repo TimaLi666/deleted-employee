@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>FINAL SESSION</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#020202;color:#dfdfdf;font-family:"Courier New",monospace;display:flex;align-items:center;justify-content:center;padding:24px}
+.wrap{width:100%;max-width:920px;background:#080808;border:1px solid #161616;padding:30px;box-shadow:0 0 36px rgba(0,0,0,.78)}
+.top,.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#737373;font-size:12px;text-transform:uppercase;letter-spacing:.14em}
+.top{border-bottom:1px solid #141414;padding-bottom:12px;margin-bottom:24px}
+.foot{border-top:1px solid #141414;padding-top:14px;margin-top:26px}
+h1{margin:0 0 18px;font-size:clamp(30px,6vw,52px);text-transform:uppercase;letter-spacing:.08em}
+p{line-height:1.95;margin:0 0 16px}
+.box{background:#050505;border:1px solid #171717;padding:18px;white-space:pre-line;line-height:1.9;color:#bfbfbf;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span>final session</span>
+    <span>handover sequence</span>
+  </div>
+
+  <h1>SESSION MERGE</h1>
+  <p>Последний файл оказался не отчётом и не предупреждением. Это была процедура передачи. Пока MARCH_44 числился удалённым сотрудником, система не могла завершить его сеанс обычным способом. Ей нужен был новый пользователь, который откроет те же каталоги в правильном порядке.</p>
+  <p>Теперь все записи связаны. Не потому что ты нашёл истину, а потому что архив нашёл подходящего читателя.</p>
+
+  <div class="box" id="box">LAST ACTIVE USER: MARCH_44
+CURRENT USER: YOU
+
+TRANSFER STATUS: STARTED</div>
+
+  <div class="foot">
+    <span>архив закрывается</span>
+    <span>наблюдение продолжается</span>
+  </div>
+</div>
+
+<script>
+setTimeout(() => {
+  document.getElementById("box").textContent = `LAST ACTIVE USER: MARCH_44
+CURRENT USER: YOU
+
+TRANSFER STATUS: COMPLETE
+SESSION OWNER: UNKNOWN`;
+  document.title = "SESSION OWNER: UNKNOWN";
+}, 6000);
+</script>
+</body>
+</html>

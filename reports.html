@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>reports/</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050505;color:#d8d8d8;font-family:"Courier New",monospace;padding:24px}
+.wrap{max-width:980px;margin:0 auto;background:#090909;border:1px solid #171717;padding:28px}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#767676;font-size:12px;text-transform:uppercase;letter-spacing:.14em;border-bottom:1px solid #141414;padding-bottom:12px;margin-bottom:24px}
+a{color:#bdbdbd}
+p{line-height:1.95;margin:0 0 16px}
+.box{background:#060606;border:1px solid #171717;padding:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span>reports/</span>
+    <a href="main.html">← back</a>
+  </div>
+  <div class="box">
+    <p><strong>REPORT #17</strong></p>
+    <p>Сотрудник с тегом MARCH_44 был удалён из базы после внутреннего инцидента. Учетная запись удалена, токены доступа отозваны, журналы очищены частично.</p>
+    <p>Проблема в том, что после удаления система продолжила принимать команды, подписанные тем же идентификатором. Несколько каталогов были открыты от имени пользователя, которого больше не существует.</p>
+    <p>Попытка принудительной очистки завершилась ошибкой. При следующей синхронизации сервер восстановил часть повреждённых записей, но уже без привязки к какому-либо действующему сотруднику.</p>
+    <p>Рекомендация: не удалять остаточные файлы вручную. Они возвращаются с изменённым содержимым.</p>
+  </div>
+</div>
+<!-- next: recovered.html -->
+<!-- ложный след: report_final_deleted.html -->
+</body>
+</html>
